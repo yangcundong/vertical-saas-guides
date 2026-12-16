@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sod Calculator — Pallets & Rolls</title><meta name="description" content="Square feet, pallets and rolls of sod for a new lawn, with waste allowance.">
+<link rel="canonical" href="https://deidong.dpdns.org/calculators/sod-calculator.html">
+<meta property="og:title" content="Sod Calculator — Pallets & Rolls"><meta property="og:description" content="Square feet, pallets and rolls of sod for a new lawn, with waste allowance."><meta property="og:type" content="website">
+<link rel="stylesheet" href="../styles.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Sod Calculator","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0"}}</script></head>
+<body><header><div class="wrap"><a class="brand" href="../index.html">Vertical SaaS Guides</a><nav><a href="../index.html">Guides</a><a href="../ai-tools.html">AI Tools</a><a href="../calculators.html">Calculators</a><a href="../resources.html">Resources</a><a href="../about.html">About</a><a href="../disclosure.html">Disclosure</a><a href="../contact.html">Contact</a></nav></div></header>
+<main class="wrap"><p class="small"><a href="../calculators.html">← All calculators</a></p>
+<h1>🌱 Sod Calculator — Pallets & Rolls</h1><p class="lede">Square feet, pallets and rolls of sod for a new lawn, with waste allowance.</p>
+<div class="calc"><div class="calc-grid"><label>Lawn length (ft)<input type="number" step="any" min="0" id="length" value="40"></label><label>Lawn width (ft)<input type="number" step="any" min="0" id="width" value="25"></label><label>Waste allowance (%)<input type="number" step="any" min="0" id="waste" value="5"></label></div>
+<div class="calc-result" id="result" aria-live="polite"></div>
+<p><button class="cta" id="shareBtn" type="button">Share this result</button> <button class="btn-ghost" id="copyBtn" type="button">Copy link</button></p>
+<p class="small" id="shareMsg"></p></div>
+<h2>How it works</h2><p>Area = length × width, plus a small allowance for cuts around edges and curves. A standard pallet covers roughly 450 sq ft and a common roll about 10 sq ft, but confirm with your supplier — pallet sizes vary by region and grass type.</p>
+<h2>Before you buy</h2><ul><li>Lay sod the day it arrives; it heats up and dies on the pallet.</li><li>Water deeply right after laying, then keep it moist for two weeks.</li><li>Stagger seams like brickwork and avoid tiny sliver pieces at edges.</li></ul>
+<p class="small">Estimates only — always confirm quantities, prices and local code requirements before ordering materials or starting work.</p>
+<h2>More free calculators</h2><ul><li><a href="concrete-calculator.html">Concrete Calculator</a></li><li><a href="mulch-topsoil-gravel-calculator.html">Mulch / Topsoil / Gravel</a></li><li><a href="fence-calculator.html">Fence Calculator</a></li><li><a href="deck-cost-calculator.html">Deck Cost Calculator</a></li><li><a href="paint-calculator.html">Paint Calculator</a></li><li><a href="tile-flooring-calculator.html">Tile & Flooring Calculator</a></li></ul>
+<section class="related"><h2>Related guides</h2><ul><li><a href="concrete-calculator.html">concrete calculator for slabs and footings</a></li><li><a href="deck-cost-calculator.html">deck cost calculator</a></li><li><a href="fence-calculator.html">fence materials calculator</a></li><li><a href="mulch-topsoil-gravel-calculator.html">mulch, topsoil and gravel calculator</a></li><li><a href="paint-calculator.html">paint coverage calculator</a></li><li><a href="tile-flooring-calculator.html">tile and flooring calculator</a></li><li><a href="../calculators.html">all free home and garden calculators</a></li><li><a href="../articles/job-management-trades.html">job management software for tradespeople (Tradify vs Jobber vs ServiceM8)</a></li></ul></section></main><footer><div class="wrap">© 2026 Vertical SaaS Guides · <a href="../about.html">About</a> · <a href="../disclosure.html">Disclosure</a> · <a href="../privacy.html">Privacy</a> · <a href="../contact.html">Contact</a></div></footer>
+<script>
+const fmt=(n,d)=>Number(n).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const ids=['length', 'width', 'waste'];
+function calc(){const v={};ids.forEach(id=>v[id]=document.getElementById(id).value);const L=+v.length,W=+v.width,WA=+v.waste;
+document.getElementById('result').innerHTML=(()=>{const area=L*W*(1+WA/100);return `You need about <strong>${fmt(area,0)} sq ft</strong> of sod (incl. ${WA}% waste).<br>≈ <strong>${fmt(area/450,1)} pallets</strong> (450 sq ft each) or <strong>${Math.ceil(area/10)} rolls</strong> (10 sq ft each).`;})();
+const q=new URLSearchParams(v);history.replaceState(null,'','?'+q.toString());}
+ids.forEach(id=>document.getElementById(id).addEventListener('input',calc));
+const params=new URLSearchParams(location.search);ids.forEach(id=>{if(params.get(id))document.getElementById(id).value=params.get(id);});
+calc();
+async function share(){const url=location.href;const text=document.getElementById('result').innerText;
+if(navigator.share){try{await navigator.share({title:document.title,text,url});}catch(e){}}
+else{await navigator.clipboard.writeText(url);document.getElementById('shareMsg').textContent='Link copied — it includes your numbers.';}}
+document.getElementById('shareBtn').addEventListener('click',share);
+document.getElementById('copyBtn').addEventListener('click',async()=>{await navigator.clipboard.writeText(location.href);document.getElementById('shareMsg').textContent='Link copied — it includes your numbers.';});
+</script></body></html>

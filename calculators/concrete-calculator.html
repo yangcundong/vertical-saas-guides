@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Concrete Calculator — Yards & Bags for a Slab</title><meta name="description" content="Work out cubic yards, cubic feet and 60 lb / 80 lb bags of concrete for a slab, patio or footing, with a waste allowance.">
+<link rel="canonical" href="https://deidong.dpdns.org/calculators/concrete-calculator.html">
+<meta property="og:title" content="Concrete Calculator — Yards & Bags for a Slab"><meta property="og:description" content="Work out cubic yards, cubic feet and 60 lb / 80 lb bags of concrete for a slab, patio or footing, with a waste allowance."><meta property="og:type" content="website">
+<link rel="stylesheet" href="../styles.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Concrete Calculator","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0"}}</script></head>
+<body><header><div class="wrap"><a class="brand" href="../index.html">Vertical SaaS Guides</a><nav><a href="../index.html">Guides</a><a href="../ai-tools.html">AI Tools</a><a href="../calculators.html">Calculators</a><a href="../resources.html">Resources</a><a href="../about.html">About</a><a href="../disclosure.html">Disclosure</a><a href="../contact.html">Contact</a></nav></div></header>
+<main class="wrap"><p class="small"><a href="../calculators.html">← All calculators</a></p>
+<h1>🧱 Concrete Calculator — Yards & Bags for a Slab</h1><p class="lede">Work out cubic yards, cubic feet and 60 lb / 80 lb bags of concrete for a slab, patio or footing, with a waste allowance.</p>
+<div class="calc"><div class="calc-grid"><label>Length (ft)<input type="number" step="any" min="0" id="length" value="10"></label><label>Width (ft)<input type="number" step="any" min="0" id="width" value="10"></label><label>Thickness (in)<input type="number" step="any" min="0" id="thickness" value="4"></label><label>Waste allowance (%)<input type="number" step="any" min="0" id="waste" value="10"></label></div>
+<div class="calc-result" id="result" aria-live="polite"></div>
+<p><button class="cta" id="shareBtn" type="button">Share this result</button> <button class="btn-ghost" id="copyBtn" type="button">Copy link</button></p>
+<p class="small" id="shareMsg"></p></div>
+<h2>How it works</h2><p>Volume = length × width × thickness. A 4-inch slab 10 × 10 ft is 33.3 cu ft before waste — about 1.23 cubic yards. Ready-mix is ordered by the cubic yard; bagged mix yields roughly 0.60 cu ft per 80 lb bag and 0.45 cu ft per 60 lb bag.</p>
+<h2>Before you buy</h2><ul><li>Order 5–10% extra: running short mid-pour is far worse than a small leftover.</li><li>Check your local code for slab thickness and reinforcement — driveways usually need more than patios.</li><li>For anything over about 1 cubic yard, ready-mix delivery is usually cheaper and far less mixing.</li></ul>
+<p class="small">Estimates only — always confirm quantities, prices and local code requirements before ordering materials or starting work.</p>
+<h2>More free calculators</h2><ul><li><a href="mulch-topsoil-gravel-calculator.html">Mulch / Topsoil / Gravel</a></li><li><a href="fence-calculator.html">Fence Calculator</a></li><li><a href="deck-cost-calculator.html">Deck Cost Calculator</a></li><li><a href="paint-calculator.html">Paint Calculator</a></li><li><a href="tile-flooring-calculator.html">Tile & Flooring Calculator</a></li><li><a href="sod-calculator.html">Sod Calculator</a></li></ul>
+<section class="related"><h2>Related guides</h2><ul><li><a href="deck-cost-calculator.html">deck cost calculator</a></li><li><a href="fence-calculator.html">fence materials calculator</a></li><li><a href="mulch-topsoil-gravel-calculator.html">mulch, topsoil and gravel calculator</a></li><li><a href="paint-calculator.html">paint coverage calculator</a></li><li><a href="sod-calculator.html">sod calculator for lawns</a></li><li><a href="tile-flooring-calculator.html">tile and flooring calculator</a></li><li><a href="../calculators.html">all free home and garden calculators</a></li><li><a href="../articles/job-management-trades.html">job management software for tradespeople (Tradify vs Jobber vs ServiceM8)</a></li></ul></section></main><footer><div class="wrap">© 2026 Vertical SaaS Guides · <a href="../about.html">About</a> · <a href="../disclosure.html">Disclosure</a> · <a href="../privacy.html">Privacy</a> · <a href="../contact.html">Contact</a></div></footer>
+<script>
+const fmt=(n,d)=>Number(n).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const ids=['length', 'width', 'thickness', 'waste'];
+function calc(){const v={};ids.forEach(id=>v[id]=document.getElementById(id).value);const L=+v.length,W=+v.width,T=+v.thickness,WA=+v.waste;
+document.getElementById('result').innerHTML=(()=>{const cuft=L*W*(T/12)*(1+WA/100);const cuyd=cuft/27;return `<strong>${fmt(cuyd,2)} cubic yards</strong> (${fmt(cuft,1)} cu ft) of concrete.<br>≈ <strong>${Math.ceil(cuft/0.6)} × 80 lb bags</strong> or <strong>${Math.ceil(cuft/0.45)} × 60 lb bags</strong>.`;})();
+const q=new URLSearchParams(v);history.replaceState(null,'','?'+q.toString());}
+ids.forEach(id=>document.getElementById(id).addEventListener('input',calc));
+const params=new URLSearchParams(location.search);ids.forEach(id=>{if(params.get(id))document.getElementById(id).value=params.get(id);});
+calc();
+async function share(){const url=location.href;const text=document.getElementById('result').innerText;
+if(navigator.share){try{await navigator.share({title:document.title,text,url});}catch(e){}}
+else{await navigator.clipboard.writeText(url);document.getElementById('shareMsg').textContent='Link copied — it includes your numbers.';}}
+document.getElementById('shareBtn').addEventListener('click',share);
+document.getElementById('copyBtn').addEventListener('click',async()=>{await navigator.clipboard.writeText(location.href);document.getElementById('shareMsg').textContent='Link copied — it includes your numbers.';});
+</script></body></html>

@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fence Calculator — Panels, Posts & Cost</title><meta name="description" content="Estimate fence panels, posts and material cost from your fence length and panel size.">
+<link rel="canonical" href="https://deidong.dpdns.org/calculators/fence-calculator.html">
+<meta property="og:title" content="Fence Calculator — Panels, Posts & Cost"><meta property="og:description" content="Estimate fence panels, posts and material cost from your fence length and panel size."><meta property="og:type" content="website">
+<link rel="stylesheet" href="../styles.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Fence Calculator","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0"}}</script></head>
+<body><header><div class="wrap"><a class="brand" href="../index.html">Vertical SaaS Guides</a><nav><a href="../index.html">Guides</a><a href="../ai-tools.html">AI Tools</a><a href="../calculators.html">Calculators</a><a href="../resources.html">Resources</a><a href="../about.html">About</a><a href="../disclosure.html">Disclosure</a><a href="../contact.html">Contact</a></nav></div></header>
+<main class="wrap"><p class="small"><a href="../calculators.html">← All calculators</a></p>
+<h1>🪵 Fence Calculator — Panels, Posts & Cost</h1><p class="lede">Estimate fence panels, posts and material cost from your fence length and panel size.</p>
+<div class="calc"><div class="calc-grid"><label>Fence length (ft)<input type="number" step="any" min="0" id="length" value="60"></label><label>Panel width (ft)<input type="number" step="any" min="0" id="panel" value="8"></label><label>Number of gates<input type="number" step="any" min="0" id="gates" value="1"></label><label>Material cost per linear ft ($, optional)<input type="number" step="any" min="0" id="price" value="25"></label></div>
+<div class="calc-result" id="result" aria-live="polite"></div>
+<p><button class="cta" id="shareBtn" type="button">Share this result</button> <button class="btn-ghost" id="copyBtn" type="button">Copy link</button></p>
+<p class="small" id="shareMsg"></p></div>
+<h2>How it works</h2><p>Panels = fence length ÷ panel width, rounded up. Posts = panels + 1 for a straight run; corners and gate posts add more. Material cost per linear foot varies a lot by material — wood privacy fencing often lands far below vinyl or aluminum.</p>
+<h2>Before you buy</h2><ul><li>Call your local utility-locate service before digging post holes.</li><li>Check height limits and setback rules — front-yard fences are often capped lower.</li><li>Set gate posts extra deep and brace them; gates are where fences sag first.</li></ul>
+<p class="small">Estimates only — always confirm quantities, prices and local code requirements before ordering materials or starting work.</p>
+<h2>More free calculators</h2><ul><li><a href="concrete-calculator.html">Concrete Calculator</a></li><li><a href="mulch-topsoil-gravel-calculator.html">Mulch / Topsoil / Gravel</a></li><li><a href="deck-cost-calculator.html">Deck Cost Calculator</a></li><li><a href="paint-calculator.html">Paint Calculator</a></li><li><a href="tile-flooring-calculator.html">Tile & Flooring Calculator</a></li><li><a href="sod-calculator.html">Sod Calculator</a></li></ul>
+<section class="related"><h2>Related guides</h2><ul><li><a href="concrete-calculator.html">concrete calculator for slabs and footings</a></li><li><a href="deck-cost-calculator.html">deck cost calculator</a></li><li><a href="mulch-topsoil-gravel-calculator.html">mulch, topsoil and gravel calculator</a></li><li><a href="paint-calculator.html">paint coverage calculator</a></li><li><a href="sod-calculator.html">sod calculator for lawns</a></li><li><a href="tile-flooring-calculator.html">tile and flooring calculator</a></li><li><a href="../calculators.html">all free home and garden calculators</a></li><li><a href="../articles/job-management-trades.html">job management software for tradespeople (Tradify vs Jobber vs ServiceM8)</a></li></ul></section></main><footer><div class="wrap">© 2026 Vertical SaaS Guides · <a href="../about.html">About</a> · <a href="../disclosure.html">Disclosure</a> · <a href="../privacy.html">Privacy</a> · <a href="../contact.html">Contact</a></div></footer>
+<script>
+const fmt=(n,d)=>Number(n).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const ids=['length', 'panel', 'gates', 'price'];
+function calc(){const v={};ids.forEach(id=>v[id]=document.getElementById(id).value);const L=+v.length,P=+v.panel,G=+v.gates,PR=+v.price;
+document.getElementById('result').innerHTML=(()=>{const panels=Math.ceil(L/P);const posts=panels+1;const cost=L*PR;return `<strong>${panels} panels</strong> (${P} ft each) and about <strong>${posts} posts</strong>.<br>Plus ${G} gate(s) and roughly ${posts*2} bags of post concrete.<br>Estimated materials: <strong>$${fmt(cost,0)}</strong> at $${PR}/linear ft.`;})();
+const q=new URLSearchParams(v);history.replaceState(null,'','?'+q.toString());}
+ids.forEach(id=>document.getElementById(id).addEventListener('input',calc));
+const params=new URLSearchParams(location.search);ids.forEach(id=>{if(params.get(id))document.getElementById(id).value=params.get(id);});
+calc();
+async function share(){const url=location.href;const text=document.getElementById('result').innerText;
+if(navigator.share){try{await navigator.share({title:document.title,text,url});}catch(e){}}
+else{await navigator.clipboard.writeText(url);document.getElementById('shareMsg').textContent='Link copied — it includes your numbers.';}}
+document.getElementById('shareBtn').addEventListener('click',share);
+document.getElementById('copyBtn').addEventListener('click',async()=>{await navigator.clipboard.writeText(location.href);document.getElementById('shareMsg').textContent='Link copied — it includes your numbers.';});
+</script></body></html>

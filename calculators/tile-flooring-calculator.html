@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tile & Flooring Calculator — Tiles and Boxes</title><meta name="description" content="How many tiles and boxes you need for a floor, including a waste allowance for cuts.">
+<link rel="canonical" href="https://deidong.dpdns.org/calculators/tile-flooring-calculator.html">
+<meta property="og:title" content="Tile & Flooring Calculator — Tiles and Boxes"><meta property="og:description" content="How many tiles and boxes you need for a floor, including a waste allowance for cuts."><meta property="og:type" content="website">
+<link rel="stylesheet" href="../styles.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Tile & Flooring Calculator","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0"}}</script></head>
+<body><header><div class="wrap"><a class="brand" href="../index.html">Vertical SaaS Guides</a><nav><a href="../index.html">Guides</a><a href="../ai-tools.html">AI Tools</a><a href="../calculators.html">Calculators</a><a href="../resources.html">Resources</a><a href="../about.html">About</a><a href="../disclosure.html">Disclosure</a><a href="../contact.html">Contact</a></nav></div></header>
+<main class="wrap"><p class="small"><a href="../calculators.html">← All calculators</a></p>
+<h1>⬜ Tile & Flooring Calculator — Tiles and Boxes</h1><p class="lede">How many tiles and boxes you need for a floor, including a waste allowance for cuts.</p>
+<div class="calc"><div class="calc-grid"><label>Room length (ft)<input type="number" step="any" min="0" id="length" value="10"></label><label>Room width (ft)<input type="number" step="any" min="0" id="width" value="8"></label><label>Tile size (in, square)<input type="number" step="any" min="0" id="tile" value="12"></label><label>Tiles per box<input type="number" step="any" min="0" id="perbox" value="10"></label><label>Waste allowance (%)<input type="number" step="any" min="0" id="waste" value="10"></label></div>
+<div class="calc-result" id="result" aria-live="polite"></div>
+<p><button class="cta" id="shareBtn" type="button">Share this result</button> <button class="btn-ghost" id="copyBtn" type="button">Copy link</button></p>
+<p class="small" id="shareMsg"></p></div>
+<h2>How it works</h2><p>Tiles = floor area ÷ tile area, plus waste. Use 10% waste for straight layouts, 15% for diagonal or herringbone. Buy all boxes from the same dye lot and keep a few spare tiles for future repairs.</p>
+<h2>Before you buy</h2><ul><li>Diagonal layouts look great and eat more tile — budget the extra waste.</li><li>Check subfloor flatness before blaming the tile for lippage.</li><li>Grout and thinset are extra; check coverage on the bag for your trowel size.</li></ul>
+<p class="small">Estimates only — always confirm quantities, prices and local code requirements before ordering materials or starting work.</p>
+<h2>More free calculators</h2><ul><li><a href="concrete-calculator.html">Concrete Calculator</a></li><li><a href="mulch-topsoil-gravel-calculator.html">Mulch / Topsoil / Gravel</a></li><li><a href="fence-calculator.html">Fence Calculator</a></li><li><a href="deck-cost-calculator.html">Deck Cost Calculator</a></li><li><a href="paint-calculator.html">Paint Calculator</a></li><li><a href="sod-calculator.html">Sod Calculator</a></li></ul>
+<section class="related"><h2>Related guides</h2><ul><li><a href="concrete-calculator.html">concrete calculator for slabs and footings</a></li><li><a href="deck-cost-calculator.html">deck cost calculator</a></li><li><a href="fence-calculator.html">fence materials calculator</a></li><li><a href="mulch-topsoil-gravel-calculator.html">mulch, topsoil and gravel calculator</a></li><li><a href="paint-calculator.html">paint coverage calculator</a></li><li><a href="sod-calculator.html">sod calculator for lawns</a></li><li><a href="../calculators.html">all free home and garden calculators</a></li><li><a href="../articles/job-management-trades.html">job management software for tradespeople (Tradify vs Jobber vs ServiceM8)</a></li></ul></section></main><footer><div class="wrap">© 2026 Vertical SaaS Guides · <a href="../about.html">About</a> · <a href="../disclosure.html">Disclosure</a> · <a href="../privacy.html">Privacy</a> · <a href="../contact.html">Contact</a></div></footer>
+<script>
+const fmt=(n,d)=>Number(n).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const ids=['length', 'width', 'tile', 'perbox', 'waste'];
+function calc(){const v={};ids.forEach(id=>v[id]=document.getElementById(id).value);const L=+v.length,W=+v.width,T=+v.tile,PB=+v.perbox,WA=+v.waste;
+document.getElementById('result').innerHTML=(()=>{const area=L*W;const tileArea=(T/12)*(T/12);const tiles=Math.ceil(area/tileArea*(1+WA/100));return `Floor area <strong>${fmt(area,0)} sq ft</strong>.<br>You need about <strong>${tiles} tiles</strong> (${T}×${T} in, incl. ${WA}% waste) = <strong>${Math.ceil(tiles/PB)} boxes</strong> of ${PB}.`;})();
+const q=new URLSearchParams(v);history.replaceState(null,'','?'+q.toString());}
+ids.forEach(id=>document.getElementById(id).addEventListener('input',calc));
+const params=new URLSearchParams(location.search);ids.forEach(id=>{if(params.get(id))document.getElementById(id).value=params.get(id);});
+calc();
+async function share(){const url=location.href;const text=document.getElementById('result').innerText;
+if(navigator.share){try{await navigator.share({title:document.title,text,url});}catch(e){}}
+else{await navigator.clipboard.writeText(url);document.getElementById('shareMsg').textContent='Link copied — it includes your numbers.';}}
+document.getElementById('shareBtn').addEventListener('click',share);
+document.getElementById('copyBtn').addEventListener('click',async()=>{await navigator.clipboard.writeText(location.href);document.getElementById('shareMsg').textContent='Link copied — it includes your numbers.';});
+</script></body></html>

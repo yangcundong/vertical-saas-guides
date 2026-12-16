@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Deck Cost & Board Calculator</title><meta name="description" content="Deck area, decking boards and a rough material cost estimate for a rectangular deck.">
+<link rel="canonical" href="https://deidong.dpdns.org/calculators/deck-cost-calculator.html">
+<meta property="og:title" content="Deck Cost & Board Calculator"><meta property="og:description" content="Deck area, decking boards and a rough material cost estimate for a rectangular deck."><meta property="og:type" content="website">
+<link rel="stylesheet" href="../styles.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Deck Cost Calculator","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0"}}</script></head>
+<body><header><div class="wrap"><a class="brand" href="../index.html">Vertical SaaS Guides</a><nav><a href="../index.html">Guides</a><a href="../ai-tools.html">AI Tools</a><a href="../calculators.html">Calculators</a><a href="../resources.html">Resources</a><a href="../about.html">About</a><a href="../disclosure.html">Disclosure</a><a href="../contact.html">Contact</a></nav></div></header>
+<main class="wrap"><p class="small"><a href="../calculators.html">← All calculators</a></p>
+<h1>🏡 Deck Cost & Board Calculator</h1><p class="lede">Deck area, decking boards and a rough material cost estimate for a rectangular deck.</p>
+<div class="calc"><div class="calc-grid"><label>Deck length (ft)<input type="number" step="any" min="0" id="length" value="16"></label><label>Deck width (ft)<input type="number" step="any" min="0" id="width" value="12"></label><label>Board face width (in)<input type="number" step="any" min="0" id="board" value="5.5"></label><label>Material cost per sq ft ($)<input type="number" step="any" min="0" id="price" value="12"></label></div>
+<div class="calc-result" id="result" aria-live="polite"></div>
+<p><button class="cta" id="shareBtn" type="button">Share this result</button> <button class="btn-ghost" id="copyBtn" type="button">Copy link</button></p>
+<p class="small" id="shareMsg"></p></div>
+<h2>How it works</h2><p>Area = length × width. Board rows assume boards run along the length with a ¼-inch gap. Cost per square foot here is a planning figure for materials only — labor, permits, footings and railing can easily double a real quote.</p>
+<h2>Before you buy</h2><ul><li>Composite costs more up front, less in staining and board replacement.</li><li>Order 10% extra decking for cuts, defects and future repairs.</li><li>Check permit and railing-height rules before you frame anything.</li></ul>
+<p class="small">Estimates only — always confirm quantities, prices and local code requirements before ordering materials or starting work.</p>
+<h2>More free calculators</h2><ul><li><a href="concrete-calculator.html">Concrete Calculator</a></li><li><a href="mulch-topsoil-gravel-calculator.html">Mulch / Topsoil / Gravel</a></li><li><a href="fence-calculator.html">Fence Calculator</a></li><li><a href="paint-calculator.html">Paint Calculator</a></li><li><a href="tile-flooring-calculator.html">Tile & Flooring Calculator</a></li><li><a href="sod-calculator.html">Sod Calculator</a></li></ul>
+<section class="related"><h2>Related guides</h2><ul><li><a href="concrete-calculator.html">concrete calculator for slabs and footings</a></li><li><a href="fence-calculator.html">fence materials calculator</a></li><li><a href="mulch-topsoil-gravel-calculator.html">mulch, topsoil and gravel calculator</a></li><li><a href="paint-calculator.html">paint coverage calculator</a></li><li><a href="sod-calculator.html">sod calculator for lawns</a></li><li><a href="tile-flooring-calculator.html">tile and flooring calculator</a></li><li><a href="../calculators.html">all free home and garden calculators</a></li><li><a href="../articles/job-management-trades.html">job management software for tradespeople (Tradify vs Jobber vs ServiceM8)</a></li></ul></section></main><footer><div class="wrap">© 2026 Vertical SaaS Guides · <a href="../about.html">About</a> · <a href="../disclosure.html">Disclosure</a> · <a href="../privacy.html">Privacy</a> · <a href="../contact.html">Contact</a></div></footer>
+<script>
+const fmt=(n,d)=>Number(n).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const ids=['length', 'width', 'board', 'price'];
+function calc(){const v={};ids.forEach(id=>v[id]=document.getElementById(id).value);const L=+v.length,W=+v.width,B=+v.board,PR=+v.price;
+document.getElementById('result').innerHTML=(()=>{const area=L*W;const rows=Math.ceil((W*12)/(B+0.25));const linft=rows*L;return `<strong>${fmt(area,0)} sq ft</strong> of deck.<br>≈ <strong>${rows} board rows</strong>, about <strong>${fmt(linft*1.1,0)} linear ft</strong> of decking incl. 10% waste.<br>Estimated materials: <strong>$${fmt(area*PR,0)}</strong> at $${PR}/sq ft (framing, footings and railing extra).`;})();
+const q=new URLSearchParams(v);history.replaceState(null,'','?'+q.toString());}
+ids.forEach(id=>document.getElementById(id).addEventListener('input',calc));
+const params=new URLSearchParams(location.search);ids.forEach(id=>{if(params.get(id))document.getElementById(id).value=params.get(id);});
+calc();
+async function share(){const url=location.href;const text=document.getElementById('result').innerText;
+if(navigator.share){try{await navigator.share({title:document.title,text,url});}catch(e){}}
+else{await navigator.clipboard.writeText(url);document.getElementById('shareMsg').textContent='Link copied — it includes your numbers.';}}
+document.getElementById('shareBtn').addEventListener('click',share);
+document.getElementById('copyBtn').addEventListener('click',async()=>{await navigator.clipboard.writeText(location.href);document.getElementById('shareMsg').textContent='Link copied — it includes your numbers.';});
+</script></body></html>

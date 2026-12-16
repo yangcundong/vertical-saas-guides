@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://yangcundong.github.io/vertical-saas-guides/sitemap.xml
+Sitemap: https://deidong.dpdns.org/sitemap.xml

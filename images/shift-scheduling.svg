@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" role="img" aria-labelledby="t d">
+<title id="t">Shift scheduling calendar with day and night shifts</title>
+<desc id="d">Original flat illustration: a calendar grid with coloured shift blocks, a clock and a moon for night cover.</desc>
+<rect width="1200" height="520" fill="#f4f7f9"/>
+<circle cx="140" cy="90" r="100" fill="#dcefe6"/>
+<rect x="230" y="70" width="640" height="380" rx="20" fill="#ffffff" stroke="#dfe6ec" stroke-width="3"/>
+<rect x="230" y="70" width="640" height="64" rx="20" fill="#0b6e4f"/>
+<g font-family="system-ui,sans-serif" font-size="22" font-weight="700" fill="#ffffff" text-anchor="middle">
+<text x="320" y="112">Mon</text><text x="430" y="112">Tue</text><text x="540" y="112">Wed</text>
+<text x="650" y="112">Thu</text><text x="760" y="112">Fri</text>
+</g>
+<g>
+<rect x="262" y="160" width="116" height="52" rx="12" fill="#0b6e4f"/>
+<rect x="372" y="160" width="116" height="52" rx="12" fill="#f2b544"/>
+<rect x="482" y="160" width="116" height="52" rx="12" fill="#0b6e4f"/>
+<rect x="592" y="160" width="116" height="52" rx="12" fill="#2f80ed"/>
+<rect x="702" y="160" width="116" height="52" rx="12" fill="#0b6e4f"/>
+<rect x="262" y="232" width="116" height="52" rx="12" fill="#2f80ed"/>
+<rect x="372" y="232" width="116" height="52" rx="12" fill="#0b6e4f"/>
+<rect x="482" y="232" width="116" height="52" rx="12" fill="#17202a"/>
+<rect x="592" y="232" width="116" height="52" rx="12" fill="#f2b544"/>
+<rect x="702" y="232" width="116" height="52" rx="12" fill="#2f80ed"/>
+<rect x="262" y="304" width="116" height="52" rx="12" fill="#f2b544"/>
+<rect x="372" y="304" width="116" height="52" rx="12" fill="#17202a"/>
+<rect x="482" y="304" width="116" height="52" rx="12" fill="#0b6e4f"/>
+<rect x="592" y="304" width="116" height="52" rx="12" fill="#0b6e4f"/>
+<rect x="702" y="304" width="116" height="52" rx="12" fill="#17202a"/>
+</g>
+<g font-family="system-ui,sans-serif" font-size="19" fill="#5b6b7a">
+<text x="262" y="412">Day</text><text x="430" y="412">Evening</text><text x="640" y="412">Night</text>
+</g>
+<circle cx="240" cy="405" r="10" fill="#0b6e4f"/><circle cx="408" cy="405" r="10" fill="#f2b544"/><circle cx="618" cy="405" r="10" fill="#17202a"/>
+<!-- clock -->
+<g>
+<circle cx="980" cy="180" r="86" fill="#ffffff" stroke="#dfe6ec" stroke-width="4"/>
+<circle cx="980" cy="180" r="8" fill="#17202a"/>
+<line x1="980" y1="180" x2="980" y2="124" stroke="#17202a" stroke-width="9" stroke-linecap="round"/>
+<line x1="980" y1="180" x2="1024" y2="204" stroke="#0b6e4f" stroke-width="9" stroke-linecap="round"/>
+</g>
+<!-- moon -->
+<path d="M1020 320 a62 62 0 1 0 44 96 a50 50 0 1 1 -44 -96z" fill="#f2b544"/>
+<circle cx="930" cy="330" r="6" fill="#2f80ed"/><circle cx="1086" cy="300" r="5" fill="#2f80ed"/>
+</svg>
